@@ -7,17 +7,20 @@ import { Anime } from '../models/anime.model';
 export class FavoritesService {
   private readonly STORAGE_KEY = 'anime_favorites';
   
-  private favoriteTitles = signal<Set<string>>(this.loadFavorites());
+  private favoriteTitles = signal<ReadonlySet<string>>(this.loadFavorites());
 
-  favorites = computed(() => this.favoriteTitles());
+  favorites = this.favoriteTitles.asReadonly();
   
   favoritesCount = computed(() => this.favoriteTitles().size);
 
-  private loadFavorites(): Set<string> {
+  private loadFavorites(): ReadonlySet<string> {
     try {
       const stored = localStorage.getItem(this.STORAGE_KEY);
       if (stored) {
-        return new Set(JSON.parse(stored));
+        const parsed: unknown = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.filter((title): title is string => typeof title === 'string'));
+        }
       }
     } catch (error) {
       console.error('Error loading favorites from localStorage:', error);

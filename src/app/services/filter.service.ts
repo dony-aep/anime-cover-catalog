@@ -36,6 +36,10 @@ const FACETS: { type: FacetType; label: string; noun: string }[] = [
   { type: 'explicitGenre', label: 'Explicit', noun: 'explicit genres' },
 ];
 
+export function isFacetType(value: string): value is FacetType {
+  return FACETS.some(f => f.type === value);
+}
+
 // Géneros, temas y años superan los 15 valores; se muestran solo los primeros hasta que se pide «Show all».
 const TRUNCATABLE: ReadonlySet<FacetType> = new Set(['genre', 'theme', 'year']);
 const TRUNCATED_LIMIT = 8;
@@ -193,5 +197,13 @@ export class FilterService {
 
   getValueFromRouteParam(routeParam: string): string | undefined {
     return this.routeParamToValueMap().get(routeParam);
+  }
+
+  getRouterLinkForFilter(filter: FilterOption): string[] {
+    if (filter.type === 'all') {
+      return ['/'];
+    }
+    const routeParam = this.getRouteParamFromValue(filter.value);
+    return routeParam ? ['/catalog', filter.type, routeParam] : ['/'];
   }
 }

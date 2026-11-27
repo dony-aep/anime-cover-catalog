@@ -143,7 +143,7 @@ export class AnimeGalleryComponent {
     return this.favoriteTitlesSet().has(anime.title);
   }
 
-  async copyImageUrl(anime: Anime, event: MouseEvent) {
+  async copyImageUrl(anime: Anime) {
     try {
       await navigator.clipboard.writeText(anime.images.cover);
       this.copiedStatus.update(status => ({ ...status, [anime.slug]: 'url' }));

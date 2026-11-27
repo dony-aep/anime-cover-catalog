@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, OnInit, inject, signal, Input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject, signal, input } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ModalService } from '../../services/modal.service';
 import { LucideCheck, LucideCirclePlay, LucideLink, LucideVideoOff, LucideX } from '@lucide/angular';
@@ -12,7 +12,7 @@ import { Anime } from '../../models/anime.model';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TrailerModalComponent implements OnInit {
-  @Input() anime!: Anime;
+  anime = input.required<Anime>();
   
   sanitizedTrailerUrl: SafeResourceUrl | null = null;
   videoId: string | null = null;
@@ -22,7 +22,7 @@ export class TrailerModalComponent implements OnInit {
   private modalService = inject(ModalService);
 
   ngOnInit() {
-    this.videoId = this.extractYouTubeId(this.anime.trailerUrl);
+    this.videoId = this.extractYouTubeId(this.anime().trailerUrl);
     if (this.videoId) {
       const embedUrl = `https://www.youtube.com/embed/${this.videoId}?autoplay=0&rel=0&modestbranding=1&color=white`;
       this.sanitizedTrailerUrl = this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
@@ -41,10 +41,11 @@ export class TrailerModalComponent implements OnInit {
   }
 
   async copyTrailerUrl() {
-    if (this.copyState() === 'copied' || !this.anime.trailerUrl) return;
+    const { trailerUrl } = this.anime();
+    if (this.copyState() === 'copied' || !trailerUrl) return;
 
     try {
-        await navigator.clipboard.writeText(this.anime.trailerUrl);
+        await navigator.clipboard.writeText(trailerUrl);
         this.copyState.set('copied');
         setTimeout(() => {
           this.copyState.set('idle');

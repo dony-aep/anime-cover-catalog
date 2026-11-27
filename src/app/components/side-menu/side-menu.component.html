@@ -75,7 +75,7 @@
                             @let count = filterCounts()[filter.value] || 0;
                             <a
                                 class="filter-button"
-                                [routerLink]="getRouterLinkForFilter(filter)"
+                                [routerLink]="filterService.getRouterLinkForFilter(filter)"
                                 routerLinkActive="active"
                                 (click)="onFilterClick()">
                                 {{ filter.label }}

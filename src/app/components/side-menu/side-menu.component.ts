@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AnimeService } from '../../services/anime.service';
-import { FilterService, FilterOption, FacetType } from '../../services/filter.service';
+import { FilterService, FacetType } from '../../services/filter.service';
 import { FavoritesService } from '../../services/favorites.service';
 import { KiraLogoComponent } from '../kira-logo/kira-logo.component';
 import { LucideChevronDown, LucideChevronUp, LucideCode, LucideHeart, LucideLayoutGrid, LucideX } from '@lucide/angular';
@@ -15,7 +15,7 @@ import { LucideChevronDown, LucideChevronUp, LucideCode, LucideHeart, LucideLayo
 })
 export class SideMenuComponent {
   private animeService = inject(AnimeService);
-  private filterService = inject(FilterService);
+  protected filterService = inject(FilterService);
   private favoritesService = inject(FavoritesService);
 
   isOpen = input<boolean>(false);
@@ -75,14 +75,6 @@ export class SideMenuComponent {
     }
     return this.animeService.animes().filter(a => a.title.toLowerCase().includes(searchTerm)).length;
   });
-
-  getRouterLinkForFilter(filter: FilterOption): any[] {
-    if (filter.type === 'all') {
-      return ['/'];
-    }
-    const routeParam = this.filterService.getRouteParamFromValue(filter.value);
-    return routeParam ? ['/catalog', filter.type, routeParam] : ['/'];
-  }
 
   closeMenu(): void {
     this.menuClosed.emit();

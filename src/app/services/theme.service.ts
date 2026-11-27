@@ -1,19 +1,18 @@
-import { Injectable, signal, effect, PLATFORM_ID, Inject } from '@angular/core';
+import { Injectable, signal, effect, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
-  isBrowser = false;
+  private platformId = inject(PLATFORM_ID);
+  isBrowser = isPlatformBrowser(this.platformId);
   currentTheme = signal<'light' | 'dark'>('light');
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
-
+  constructor() {
     if (this.isBrowser) {
-      const storedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-      if (storedTheme) {
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme === 'light' || storedTheme === 'dark') {
         this.currentTheme.set(storedTheme);
       } else {
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

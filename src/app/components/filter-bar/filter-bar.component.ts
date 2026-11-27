@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, computed, inject, input, signal } from '@angular/core';
 import { AnimeService } from '../../services/anime.service';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { FilterService, FilterOption, FacetType } from '../../services/filter.service';
+import { FilterService, FacetType } from '../../services/filter.service';
 import { DocsNavService } from '../../services/docs-nav.service';
 import { NavigationTabsComponent } from '../navigation-tabs/navigation-tabs.component';
 import { LucideChevronDown, LucideChevronUp } from '@lucide/angular';
@@ -15,7 +15,7 @@ import { LucideChevronDown, LucideChevronUp } from '@lucide/angular';
 })
 export class FilterBarComponent {
   private animeService = inject(AnimeService);
-  private filterService = inject(FilterService);
+  protected filterService = inject(FilterService);
   docsNav = inject(DocsNavService);
 
   /** En la página de API la columna muestra el índice de la página en lugar de los filtros. */
@@ -73,12 +73,4 @@ export class FilterBarComponent {
     }
     return this.animeService.animes().filter(a => a.title.toLowerCase().includes(searchTerm)).length;
   });
-
-  getRouterLinkForFilter(filter: FilterOption): any[] {
-    if (filter.type === 'all') {
-      return ['/'];
-    }
-    const routeParam = this.filterService.getRouteParamFromValue(filter.value);
-    return routeParam ? ['/catalog', filter.type, routeParam] : ['/'];
-  }
 } 

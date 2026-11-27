@@ -55,28 +55,32 @@ export class AnimeService {
 
   animesByFilter = computed(() => {
     const animes = this.animes();
-    const filter = this.activeFilter();
+    // Desestructurado fuera del callback: con filter.type el compilador pierde el
+    // estrechamiento dentro de filter() y el default exhaustivo no compila.
+    const { type, value } = this.activeFilter();
 
-    if (filter.type === 'all') {
+    if (type === 'all') {
       return animes;
     }
 
     return animes.filter(anime => {
-      switch (filter.type) {
+      switch (type) {
         case 'genre':
-          return anime.genres.includes(filter.value);
+          return anime.genres.includes(value);
         case 'theme':
-          return anime.themes.includes(filter.value);
+          return anime.themes.includes(value);
         case 'type':
-          return anime.type === filter.value;
+          return anime.type === value;
         case 'demographic':
-          return anime.demographic === filter.value;
+          return anime.demographic === value;
         case 'explicitGenre':
-          return anime.explicitGenres.includes(filter.value);
+          return anime.explicitGenres.includes(value);
         case 'year':
-          return anime.releaseYear !== null && String(anime.releaseYear) === filter.value;
-        default:
-          return true;
+          return anime.releaseYear !== null && String(anime.releaseYear) === value;
+        default: {
+          const unreachable: never = type;
+          return unreachable;
+        }
       }
     });
   });
@@ -100,7 +104,6 @@ export class AnimeService {
   // Pre-compute the 4 sort combinations and cache them
   private sortedAnimesCache = computed(() => {
     const animes = this.filteredAnimes();
-    const cache = new Map<SortKey, Anime[]>();
 
     // By release year; titles of the same year always go A-Z
     const sortByDate = (dateOrder: DateSortOrder): Anime[] => {
@@ -127,11 +130,12 @@ export class AnimeService {
       });
     };
 
-    cache.set('date-newest', sortByDate('newest'));
-    cache.set('date-oldest', sortByDate('oldest'));
-    cache.set('name-asc', sortByName('asc'));
-    cache.set('name-desc', sortByName('desc'));
-
+    const cache: Record<SortKey, Anime[]> = {
+      'date-newest': sortByDate('newest'),
+      'date-oldest': sortByDate('oldest'),
+      'name-asc': sortByName('asc'),
+      'name-desc': sortByName('desc'),
+    };
     return cache;
   });
 
@@ -141,7 +145,7 @@ export class AnimeService {
     const key: SortKey = this.sortBy() === 'name'
       ? `name-${this.nameSort()}`
       : `date-${this.dateSort()}`;
-    return cache.get(key) ?? [];
+    return cache[key];
   });
 
   noResults = computed(() => {
@@ -164,8 +168,6 @@ export class AnimeService {
     }
     return animes.slice(0, this.initialLoadCount());
   });
-
-  constructor() { }
 
   private getPage(page: number) {
     return this.http.get<AnimeListResponse>(`${this.API_URL}?limit=${this.PAGE_SIZE}&page=${page}`);

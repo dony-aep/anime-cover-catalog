@@ -135,7 +135,7 @@ describe('FilterService', () => {
 
   it('collapses long groups but keeps the active filter visible', async () => {
     const genres = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'G8', 'G9', 'G10'];
-    await flushCatalog(genres.map((g, i) => makeAnime({
+    await flushCatalog(genres.map((_g, i) => makeAnime({
       slug: `s${i}`,
       title: `T${i}`,
       // G1 aparece en 10 animes, G2 en 9... así el orden por uso es G1..G10.

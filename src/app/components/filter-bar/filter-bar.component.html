@@ -58,7 +58,7 @@
                             @let count = filterCounts()[filter.value] || 0;
                             <a
                                 class="filter-button"
-                                [routerLink]="getRouterLinkForFilter(filter)"
+                                [routerLink]="filterService.getRouterLinkForFilter(filter)"
                                 routerLinkActive="active">
                                 {{ filter.label }}
                                 @if (group.type === 'year' && +filter.value > currentYear) {

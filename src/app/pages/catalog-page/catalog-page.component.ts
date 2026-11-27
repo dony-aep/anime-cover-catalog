@@ -4,8 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AnimeService } from '../../services/anime.service';
 import { TopControlsComponent } from '../../components/top-controls/top-controls.component';
 import { AnimeGalleryComponent } from '../../components/anime-gallery/anime-gallery.component';
-import { FilterType } from '../../models/anime.model';
-import { FilterService } from '../../services/filter.service';
+import { FilterService, isFacetType } from '../../services/filter.service';
 
 @Component({
   selector: 'app-catalog-page',
@@ -35,10 +34,10 @@ export class CatalogPageComponent {
       const type = params?.get('type');
       const routeParam = params?.get('value');
 
-      if (type && routeParam) {
+      if (type && routeParam && isFacetType(type)) {
         const value = this.filterService.getValueFromRouteParam(routeParam);
         if (value) {
-          this.animeService.changeFilter({ type: type as FilterType, value });
+          this.animeService.changeFilter({ type, value });
         } else {
           this.animeService.changeFilter({ type: 'all', value: '' });
         }

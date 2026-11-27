@@ -47,7 +47,7 @@
                         <button class="action-button primary" type="button" title="Download cover in high quality and resolution" aria-label="Download full-size cover" (click)="downloadImage(anime)">
                             <svg lucideDownload></svg>
                         </button>
-                        <button class="action-button" type="button" title="Copy Image URL" aria-label="Copy image URL" (click)="copyImageUrl(anime, $event)">
+                        <button class="action-button" type="button" title="Copy Image URL" aria-label="Copy image URL" (click)="copyImageUrl(anime)">
                             @if (copiedStatus()[anime.slug] === 'url') {
                                 <svg lucideCheck></svg>
                             } @else {

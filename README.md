@@ -21,7 +21,7 @@ A web application for browsing and discovering anime cover art. Built with Angul
 
 ## Technology Stack
 
-- **Framework**: Angular 22.2
+- **Framework**: Angular 22.3
 - **Language**: TypeScript 6.0
 - **Styling**: CSS with CSS Variables for theming
 - **State Management**: Angular Signals

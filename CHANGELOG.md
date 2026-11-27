@@ -1,3 +1,42 @@
+# Angular 22.3 & Security Refresh v5.9.0 - 2026-11-26
+
+- **Angular Minor Update (22.2 → 22.3)**:
+  - Updated Angular runtime packages and tooling (`@angular/cli`, `@angular/build`,
+    `@angular/compiler-cli`) from `22.2.3` to `22.3.0`.
+
+- **Test Environment Major Update**:
+  - Updated `jsdom` from `30.1.3` to `31.0.1`. Its breaking changes are the
+    `@napi-rs/canvas` backend, the new CSS engine and asynchronous parsing in the `JSDOM`
+    constructor. The specs use none of them, so no code changes were needed.
+
+- **Security & Dependency Updates**:
+  - Updated `hono` from `4.13.13` to `4.13.23`. This closes five advisories fixed in
+    `4.13.16`: `RegExpRouter` skipping wildcard middleware for some route sets
+    (GHSA-h7mg-cq63-vhpq), `mount()` forwarding paths that skip the middleware scoped to
+    its prefix (GHSA-4m76-xfj5-7975), `csrf()` not checking hyperlink-auditing requests
+    (GHSA-46wx-v44x-9hh2), `validator('form')` skipping multipart requests with extra
+    parameters (GHSA-4h7h-rv7c-7m2v) and HTML injection through the `css` helper
+    (GHSA-3gg2-335m-rxc6).
+  - Updated `@hono/node-server` from `2.1.5` to `2.1.11`. This closes the backslash in the
+    request path that let requests past path-based rules at a reverse proxy
+    (GHSA-jpvv-r467-5p4w) and the crash on `ECONNRESET` during a WebSocket upgrade
+    (GHSA-qv5m-9pm6-hqp3).
+  - Updated `@hono/swagger-ui` to `0.6.2`, `@lucide/angular` to `1.81.0`, `tslib` to
+    `2.9.1`, `vitest` to `5.1.2` and `@types/node` to `24.19.4`.
+  - `npm audit` reports **0 vulnerabilities**. The new lockfile carries the patched version
+    for each of the 7 open Dependabot alerts (6 moderate, 1 low).
+
+- **Overrides**:
+  - Removed the `vite` override. `@angular/build@22.3.0` ships `vite` `8.3.8`, past the
+    `8.3.3` fixes the override was added for, and `vitest` resolves `8.4.0` on its own.
+    `npm audit` stays at 0 without it.
+
+- **Deliberate Holds**:
+  - `typescript` stays on `~6.0.3` (7.0.2 available) because `@angular/compiler-cli` and
+    `@angular/build` `22.3.0` still pin the peer range to `>=6.0 <6.1`.
+  - `@types/node` stays on `24.x` (26.x available) to match the `24.x` Node engine and the
+    Vercel runtime.
+
 # Year Filter v5.8.0 - 2026-11-04
 
 - **Filters**:

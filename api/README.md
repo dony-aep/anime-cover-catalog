@@ -59,7 +59,8 @@ derived from the request host and served as static assets. Each one has an optim
 `api/_data/animes.json` is the **single canonical data source** for the whole
 project: the API serves it and the Angular app consumes it through `/api/v1`.
 Edit it directly to update the catalog; records must conform to
-`api/_lib/schema.ts` (unique slugs, typed fields).
+`api/_lib/schema.ts` (unique slugs, typed fields). `npm run api:smoke` checks
+both before anything else.
 
 Helper scripts live in `api/_scripts/` (the `_` prefix keeps Vercel from treating
 them as functions).
@@ -76,7 +77,8 @@ npm start         # terminal 2 — app on http://localhost:4200 (proxied /api)
 ## Verify
 
 ```bash
-npm run api:smoke        # exercises every route via app.fetch()
+npm run typecheck:api    # type-checks api/ (tsx runs it without checking)
+npm run api:smoke        # validates animes.json and every route's response against its schema
 ```
 
 ## Notes
@@ -84,13 +86,14 @@ npm run api:smoke        # exercises every route via app.fetch()
 - Responses are cached at the edge (`Cache-Control: public, s-maxage=86400,
   stale-while-revalidate=604800`) since data changes only on deploy. The one
   exception is `/animes/random` (`no-store`), so every request gets a fresh pick.
-- Every 200 GET carries a deploy-scoped `ETag` (hash of the dataset); clients
+- Every 200 GET carries a deploy-scoped `ETag` (hash of the dataset and of
+  `RESPONSE_SHAPE_VERSION` in `_lib/data.ts`, which is bumped when the response
+  shape changes without a dataset change); clients
   revalidating with `If-None-Match` get `304 Not Modified` with an empty body.
 - CORS is open (`*`) — this is a public API.
-- Limits: `limit` is capped at 100 per page (default 24). There is no hard rate
-  limit today — the edge cache absorbs traffic. If abuse appears, add a per-IP
-  limit (`@upstash/ratelimit`) or a Vercel Firewall rule.
+- Limits: `limit` is capped at 100 per page (default 24). A Vercel Firewall
+  rule ("Rate limit API") allows 100 requests per minute per IP on paths that
+  start with `/api`, in a fixed window; past that it answers `429`. The rule
+  lives in the Vercel project settings, not in this repo.
 - Routing: `vercel.json` rewrites `/api/(.*)` to the single `api/index.ts`
   function, which mounts the Hono app under `basePath('/api')`.
-- Planned flexibility improvements (sparse fieldsets, multi-value filters,
-  ETags, …) are documented in [PROPOSALS.md](PROPOSALS.md).

@@ -1,6 +1,6 @@
 # Anime Cover Catalog API
 
-> Public, read-only REST API to browse a curated anime catalog (~254 titles):
+> Public, read-only REST API to browse a curated anime catalog (~1,300 titles):
 > titles, metadata and cover images. JSON over HTTPS, no API key, CORS open to
 > any origin, edge-cached. This file is the complete API reference for LLMs and
 > agents - reading it is sufficient; there is no need to scrape the HTML pages.

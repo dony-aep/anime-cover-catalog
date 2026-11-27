@@ -18,6 +18,7 @@ A web application for browsing and discovering anime cover art. Built with Angul
 - **Anime Details**: View detailed information including episodes, genres, demographics, and themes
 - **Trailer Support**: Watch anime trailers directly within the application
 - **Image Download**: Download high-resolution cover images
+- **Public REST API**: Read the same catalog from your own code at `/api/v1`, documented in the app at `/docs` and in [api/README.md](api/README.md)
 
 ## Technology Stack
 
@@ -25,7 +26,7 @@ A web application for browsing and discovering anime cover art. Built with Angul
 - **Language**: TypeScript 6.0
 - **Styling**: CSS with CSS Variables for theming
 - **State Management**: Angular Signals
-- **Routing**: Angular Router with lazy loading
+- **Routing**: Angular Router
 - **Icons**: Lucide (`@lucide/angular`)
 - **Hosting**: Vercel (app, API and thumbnails), Cloudflare R2 (full-size covers)
 - **Analytics**: Vercel Web Analytics
@@ -45,11 +46,14 @@ npm install
 
 ### Development Server
 
+The app loads the catalog from the API, so local development needs two servers. The Angular dev server proxies `/api` to the local API (`proxy.conf.json`).
+
 ```bash
-ng serve
+npm run api:dev   # terminal 1: API on http://localhost:8787
+npm start         # terminal 2: app on http://localhost:4200
 ```
 
-Navigate to `http://localhost:4200/`. The application will automatically reload when source files change.
+Navigate to `http://localhost:4200/`. The application reloads when source files change. Without the API running, the catalog loads empty.
 
 ### Building
 

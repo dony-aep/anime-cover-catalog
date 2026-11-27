@@ -1,3 +1,40 @@
+# Type Safety & Docs Cleanup v5.9.1 - 2026-11-26
+
+- **Fixes**:
+  - A catalog link with a filter type that does not exist, such as `/catalog/foo/romance`,
+    now falls back to "All covers" instead of keeping the unknown filter active.
+  - The app checks the saved favorites and theme when it loads. A stored favorites value
+    that is not a list of titles no longer turns into one favorite per character, and an
+    unknown theme falls back to the system preference.
+
+- **API**:
+  - CI now type-checks `api/` before the smoke test. `tsx` runs the API without checking
+    types and the frontend build does not compile it, so a type error there used to reach
+    production unnoticed.
+  - The API compiles under the same strict options as the frontend, plus checks for
+    unused code and unchecked index access.
+  - The smoke test validates `animes.json` against its schema (integer fields, non-empty
+    strings, unique slugs) and checks every response against the schema published in the
+    OpenAPI spec.
+  - Fixed the type check that Vercel runs on every build, which failed on `node:crypto`
+    and `process` since TypeScript 6 while the deploy went ahead anyway.
+
+- **Build**:
+  - Denied the install scripts of `lmdb` and `msgpackr-extract`. The allowlist named
+    versions no longer in the tree, so npm warned on every install, and both packages
+    load without running their script.
+  - The root `tsconfig.json` now only references the app and spec configs, as Angular 22
+    generates it. Editors stop flagging 228 errors in specs and `api/` that the build
+    never saw, and the browser app no longer loads Node types.
+
+- **Docs**:
+  - The README asks for Node 24, explains that local development needs the API server
+    running, and lists the public API among the features.
+  - `api/README.md` documents the per-IP rate limit of 100 requests per minute that the
+    in-app docs and `llms.txt` already described.
+  - Removed `api/PROPOSALS.md` and `api/THUMBNAILS-PROPOSAL.md`, since everything they
+    proposed has shipped.
+
 # Angular 22.3 & Security Refresh v5.9.0 - 2026-11-26
 
 - **Angular Minor Update (22.2 → 22.3)**:

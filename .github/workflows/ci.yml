@@ -19,6 +19,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Tipos de la API
+        run: npm run typecheck:api
+
       - name: Smoke test de la API
         run: npm run api:smoke
 

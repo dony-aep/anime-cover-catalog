@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "api:smoke": "tsx api/_scripts/smoke-api.ts",
+    "typecheck:api": "tsc --noEmit -p api/tsconfig.json",
     "api:dev": "tsx api/_scripts/dev-server.ts"
   },
   "private": true,

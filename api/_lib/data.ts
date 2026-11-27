@@ -37,7 +37,7 @@ const toThumbPath = (path: string) =>
 
 // Full-size images can live in an external bucket (Cloudflare R2 behind a
 // Worker) keyed as AnimeImages/<file>; thumbs always stay on this deployment.
-const imagesBaseUrl = process.env.IMAGES_BASE_URL?.replace(/\/+$/, '');
+const imagesBaseUrl = process.env['IMAGES_BASE_URL']?.replace(/\/+$/, '');
 
 /** Converts a stored anime into its API representation with absolute image URLs. */
 export function toApiAnime(anime: Anime, origin: string): AnimeResponse {
@@ -128,7 +128,7 @@ export function queryAnimes(params: ListParams): { items: Anime[]; total: number
   const result = applyFilters(params);
 
   const dir = params.order === 'asc' ? 1 : -1;
-  const sorted = [...result].sort((a, b) => {
+  const sorted = result.toSorted((a, b) => {
     if (params.sort === 'year') {
       const diff = (a.releaseYear ?? 0) - (b.releaseYear ?? 0);
       if (diff !== 0) return diff * dir;

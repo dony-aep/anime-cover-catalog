@@ -8,13 +8,10 @@
  */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { extname, join, normalize, resolve } from 'node:path';
 import { app } from '../index.js';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ASSETS_ROOT = resolve(__dirname, '../../src/assets');
+const ASSETS_ROOT = resolve(import.meta.dirname, '../../src/assets');
 const PORT = 8787;
 
 const MIME: Record<string, string> = {

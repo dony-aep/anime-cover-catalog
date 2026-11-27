@@ -6,8 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { app } from '../index.js';
 import rawAnimes from '../_data/animes.json' with { type: 'json' };
 import type { Anime } from '../_lib/schema.js';
@@ -15,7 +14,7 @@ import type { Anime } from '../_lib/schema.js';
 const animes = rawAnimes as Anime[];
 const BASE = 'https://catalog.example.com';
 // Full-size images may come from an external bucket instead of this origin.
-const IMAGES_BASE = process.env.IMAGES_BASE_URL?.replace(/\/+$/, '');
+const IMAGES_BASE = process.env['IMAGES_BASE_URL']?.replace(/\/+$/, '');
 const FULL_IMAGES_PREFIX = IMAGES_BASE ? `${IMAGES_BASE}/AnimeImages/` : `${BASE}/assets/AnimeImages/`;
 
 const TOTAL = animes.length;
@@ -104,7 +103,7 @@ async function main() {
   // URLs never 404. The full-size originals live in R2, not in the repo, so
   // the dataset is the reference instead of an AnimeImages directory.
   const toWebp = (f: string) => f.replace(/\.[^.]+$/, '.webp');
-  const assetsRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../src/assets');
+  const assetsRoot = resolve(import.meta.dirname, '../../src/assets');
   const thumbFiles = new Set(readdirSync(resolve(assetsRoot, 'AnimeImages_thumbs')));
   const referenced = animes
     .flatMap((a) => [a.images.cover, ...a.images.alternatives])

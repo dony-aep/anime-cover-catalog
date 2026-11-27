@@ -35,6 +35,7 @@ const app = new OpenAPIHono({
         400,
       );
     }
+    return undefined;
   },
 }).basePath('/api');
 
@@ -108,6 +109,7 @@ const listRoute = createRoute({
 
 app.openapi(listRoute, (c) => {
   const params = c.req.valid('query');
+  const { fields } = params;
   const unknownFacet = findUnknownFacetValue(params);
   if (unknownFacet) {
     return c.json({ error: unknownFacet }, 400);
@@ -120,7 +122,7 @@ app.openapi(listRoute, (c) => {
     {
       // The documented schema is the full Anime; `fields` projects it, so the
       // partial objects are cast back to satisfy the route typing.
-      data: (params.fields ? data.map((a) => pickFields(a, params.fields!)) : data) as AnimeResponse[],
+      data: (fields ? data.map((a) => pickFields(a, fields)) : data) as AnimeResponse[],
       meta: {
         page: params.page,
         limit: params.limit,

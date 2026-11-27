@@ -34,7 +34,7 @@ A web application for browsing and discovering anime cover art. Built with Angul
 
 ### Prerequisites
 
-- Node.js (v22.21.1 or higher)
+- Node.js 24 (v24.15.0 or higher within 24.x)
 - npm (v11.6.4 or higher)
 
 ### Installation

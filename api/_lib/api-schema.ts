@@ -9,10 +9,10 @@ export const AnimeResponseSchema = z
     titleJapanese: z.string().nullable().openapi({ example: 'アオのハコ' }),
     images: z
       .object({
-        cover: z.string().url(),
-        thumb: z.string().url(),
-        alternatives: z.array(z.string().url()),
-        alternativesThumbs: z.array(z.string().url()),
+        cover: z.url(),
+        thumb: z.url(),
+        alternatives: z.array(z.url()),
+        alternativesThumbs: z.array(z.url()),
       })
       .openapi('AnimeImages'),
     releaseYear: z.number().int().nullable().openapi({ example: 2024 }),

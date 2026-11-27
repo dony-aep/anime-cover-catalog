@@ -3,13 +3,14 @@
  *
  * Run: npm run api:dev   (then open http://localhost:8787/api/v1/docs)
  *
- * Bridges Node's http server to the Hono app via app.fetch(), and serves the
- * static images under /assets from src/assets so covers render in the browser.
+ * Hands requests to the same getRequestListener handler Vercel invokes, and
+ * serves the static images under /assets from src/assets so covers render in
+ * the browser.
  */
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
-import { app } from '../index.js';
+import handler from '../index.js';
 
 const ASSETS_ROOT = resolve(import.meta.dirname, '../../src/assets');
 const PORT = 8787;
@@ -22,7 +23,7 @@ const MIME: Record<string, string> = {
   '.json': 'application/json',
 };
 
-const server = createServer(async (req, res) => {
+const server = createServer((req, res) => {
   const rawUrl = req.url ?? '/';
 
   // Serve static assets (images) directly from src/assets.
@@ -40,14 +41,7 @@ const server = createServer(async (req, res) => {
   }
 
   // Everything else -> Hono app.
-  const request = new Request(`http://${req.headers.host}${rawUrl}`, {
-    method: req.method,
-    headers: req.headers as Record<string, string>,
-  });
-  const response = await app.fetch(request);
-  res.statusCode = response.status;
-  response.headers.forEach((value, key) => res.setHeader(key, value));
-  res.end(Buffer.from(await response.arrayBuffer()));
+  void handler(req, res);
 });
 
 server.listen(PORT, () => {
